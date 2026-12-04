@@ -1,0 +1,119 @@
+[gd_scene load_steps=13 format=3 uid="uid://csatangdot01"]
+
+[ext_resource type="Script" path="res://scripts/satan_world.gd" id="1_sw"]
+[ext_resource type="PackedScene" path="res://satan_player.tscn" id="2_sp"]
+[ext_resource type="PackedScene" path="res://satan_enemy.tscn" id="3_se"]
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 1
+background_color = Color(0.12, 0.02, 0.02, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.15, 0.1, 1)
+ambient_light_energy = 1.3
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.25
+glow_hdr_threshold = 0.8
+fog_enabled = true
+fog_light_color = Color(0.4, 0.08, 0.05, 1)
+fog_density = 0.014
+
+[sub_resource type="BoxMesh" id="FloorMesh_1"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="StandardMaterial3D" id="FloorMat_1"]
+albedo_color = Color(0.18, 0.06, 0.06, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="FloorShape_1"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxMesh" id="WallMeshX_1"]
+size = Vector3(1, 6, 30)
+
+[sub_resource type="BoxShape3D" id="WallShapeX_1"]
+size = Vector3(1, 6, 30)
+
+[sub_resource type="BoxMesh" id="WallMeshZ_1"]
+size = Vector3(30, 6, 1)
+
+[sub_resource type="BoxShape3D" id="WallShapeZ_1"]
+size = Vector3(30, 6, 1)
+
+[sub_resource type="StandardMaterial3D" id="WallMat_1"]
+albedo_color = Color(0.1, 0.03, 0.03, 1)
+roughness = 1.0
+
+[node name="SatanWorld" type="Node3D"]
+script = ExtResource("1_sw")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 8, 0)
+light_color = Color(1, 0.6, 0.5, 1)
+light_energy = 0.8
+
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("FloorMesh_1")
+surface_material_override/0 = SubResource("FloorMat_1")
+
+[node name="Col" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("FloorShape_1")
+
+[node name="WallN" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -15)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="WallN"]
+mesh = SubResource("WallMeshZ_1")
+surface_material_override/0 = SubResource("WallMat_1")
+
+[node name="Col" type="CollisionShape3D" parent="WallN"]
+shape = SubResource("WallShapeZ_1")
+
+[node name="WallS" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 15)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="WallS"]
+mesh = SubResource("WallMeshZ_1")
+surface_material_override/0 = SubResource("WallMat_1")
+
+[node name="Col" type="CollisionShape3D" parent="WallS"]
+shape = SubResource("WallShapeZ_1")
+
+[node name="WallE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, 0)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="WallE"]
+mesh = SubResource("WallMeshX_1")
+surface_material_override/0 = SubResource("WallMat_1")
+
+[node name="Col" type="CollisionShape3D" parent="WallE"]
+shape = SubResource("WallShapeX_1")
+
+[node name="WallW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3, 0)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="WallW"]
+mesh = SubResource("WallMeshX_1")
+surface_material_override/0 = SubResource("WallMat_1")
+
+[node name="Col" type="CollisionShape3D" parent="WallW"]
+shape = SubResource("WallShapeX_1")
+
+[node name="Player" parent="." instance=ExtResource("2_sp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
+
+[node name="Satan" parent="." instance=ExtResource("3_se")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -9)

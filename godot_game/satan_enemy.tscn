@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://csatenemy01"]
+
+[ext_resource type="Script" path="res://scripts/satan_enemy.gd" id="1_se"]
+
+[sub_resource type="CapsuleMesh" id="CapE_1"]
+radius = 0.6
+height = 3.0
+
+[sub_resource type="CapsuleShape3D" id="CapES_1"]
+radius = 0.6
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="MatSE_1"]
+albedo_color = Color(0.5, 0.05, 0.05, 1)
+emission_enabled = true
+emission = Color(0.9, 0.15, 0.1, 1)
+emission_energy_multiplier = 0.8
+
+[node name="Satan" type="CharacterBody3D"]
+script = ExtResource("1_se")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapE_1")
+surface_material_override/0 = SubResource("MatSE_1")
+
+[node name="Col" type="CollisionShape3D" parent="."]
+shape = SubResource("CapES_1")

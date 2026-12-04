@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://cslimegdot01"]
+
+[ext_resource type="Script" path="res://scripts/slime.gd" id="1_slime"]
+
+[sub_resource type="SphereMesh" id="SphS_1"]
+radius = 0.5
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatS_1"]
+transparency = 1
+albedo_color = Color(0.3, 0.9, 0.4, 0.85)
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.1, 0.4, 0.15, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="SphereShape3D" id="SphSShape_1"]
+radius = 0.5
+
+[node name="Slime" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_slime")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphS_1")
+material_override = SubResource("MatS_1")
+
+[node name="Col" type="CollisionShape3D" parent="."]
+shape = SubResource("SphSShape_1")

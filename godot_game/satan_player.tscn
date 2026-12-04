@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://csatplayer01"]
+
+[ext_resource type="Script" path="res://scripts/satan_player.gd" id="1_sp"]
+
+[sub_resource type="CapsuleMesh" id="Cap_1"]
+
+[sub_resource type="CapsuleShape3D" id="CapS_1"]
+
+[sub_resource type="StandardMaterial3D" id="MatSP_1"]
+albedo_color = Color(0.3, 0.6, 1, 1)
+
+[node name="SatanPlayer" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_sp")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Cap_1")
+surface_material_override/0 = SubResource("MatSP_1")
+
+[node name="Col" type="CollisionShape3D" parent="."]
+shape = SubResource("CapS_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)

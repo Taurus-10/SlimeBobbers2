@@ -1,0 +1,53 @@
+[gd_scene load_steps=18 format=3 uid="uid://cgamegdot01"]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/spawner.gd" id="2_spawn"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="4_player"]
+[ext_resource type="Script" path="res://scripts/timing_game.gd" id="5_timing"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="6_pause"]
+[ext_resource type="Script" path="res://scripts/map.gd" id="7_map"]
+
+[sub_resource type="ProceduralSkyMaterial" id="PSM_1"]
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("PSM_1")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.2
+glow_hdr_threshold = 0.9
+adjustment_enabled = true
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." groups=["world_env"]]
+environment = SubResource("Env_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, 0.5, 0)
+shadow_enabled = true
+
+[node name="Map" type="Node3D" parent="." groups=["map"]]
+script = ExtResource("7_map")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Spawner" type="Node3D" parent="."]
+script = ExtResource("2_spawn")
+
+[node name="HUD" type="CanvasLayer" parent="." groups=["hud"]]
+script = ExtResource("3_hud")
+
+[node name="TimingUI" type="CanvasLayer" parent="." groups=["timing"]]
+script = ExtResource("5_timing")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("6_pause")

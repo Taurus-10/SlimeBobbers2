@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dru8f2fuvp1rw"]
+
+[ext_resource type="PackedScene" uid="uid://cpdmtj5ypsg8d" path="res://assets/spikeball.glb" id="1_r6xge"]
+
+[node name="Sketchfab_Scene" instance=ExtResource("1_r6xge")]

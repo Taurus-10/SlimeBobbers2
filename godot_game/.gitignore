@@ -1,0 +1,11 @@
+# Godot import cache and editor-local data (regenerated on open).
+.godot/
+/android/
+/ios/
+export_presets.cfg
+
+# Generated import metadata.
+*.uid
+*.import
+
+.deploy/

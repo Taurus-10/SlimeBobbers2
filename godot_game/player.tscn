@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://cplayergdot01"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="CapsuleMesh" id="Cap_1"]
+
+[sub_resource type="CapsuleShape3D" id="CapShape_1"]
+
+[sub_resource type="StandardMaterial3D" id="MatP_1"]
+albedo_color = Color(0.3, 0.6, 1, 1)
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Cap_1")
+surface_material_override/0 = SubResource("MatP_1")
+
+[node name="Col" type="CollisionShape3D" parent="."]
+shape = SubResource("CapShape_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
